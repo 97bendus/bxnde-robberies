@@ -4,7 +4,7 @@
 
 **Robbery tablet, live task panel and guides — three tiers per place, item checks and Discord-ready guides.**
 
-![version](https://img.shields.io/badge/version-2.1.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.2.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -31,6 +31,8 @@ Robbery tablet, task panel and guides for robberies made in a node based robbery
 - **Task panel** during the robbery: steps, current hint, alarm timer, GPS blip and waypoint (no markers, no 3D texts), result screen; follows the whole crew
 - **XP and levels**: finished robberies give XP to the crew (per tier, more for higher levels); a robbery needs a level, the ones above the player's level are locked on the tablet. Levels, XP and per robbery overrides are set in the panel
 - **Police alerts with the tier**: the alert of the robbery creator (through your own dispatch) says Rush / Standard / No shooting
+- **Item sources**: under every needed tool the tablet shows where to get it: the shops you set (name, where it is, items), the robberies whose loot gives it (found automatically) and a note per item. Also written to the guides table
+- **Robbery images**: an image per robbery (URL), shown on the tablet cards and the robbery page
 - Per robbery settings: hide, description, image, minimum police, extra tools (optionally used up), required level, XP reward
 - Per action permissions (settings, tablet, bypass), request security layer, 15 languages, shared look with every bxnde script
 
@@ -141,7 +143,7 @@ AddEventHandler('bxnde-robberies:client:refresh', function() end)          -- se
 
 ## Guides table
 
-`bxnde_robberies_guides`: `id`, `name`, `family`, `tier` (`dara` | `normal` | `stealth`), `level`, `hidden`, `data` (JSON: title, items, rewards, money, police, cooldown, minigames, steps, tierText, tierTips), `updated_at`. Rewritten on start, every 15 minutes and after saving the settings.
+`bxnde_robberies_guides`: `id`, `name`, `family`, `tier` (`dara` | `normal` | `stealth`), `level`, `hidden`, `data` (JSON: title, image, items (each with `sources`: shops, drops, note), rewards, money, police, cooldown, minigames, steps, tierText, tierTips), `updated_at`. Rewritten on start, every 15 minutes and after saving the settings.
 
 ---
 
