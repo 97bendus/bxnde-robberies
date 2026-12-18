@@ -4,7 +4,7 @@
 
 **Robbery tablet, live task panel and guides — three tiers per place, item checks and Discord-ready guides.**
 
-![version](https://img.shields.io/badge/version-2.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.1.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -30,7 +30,7 @@ Robbery tablet, task panel and guides for robberies made in a node based robbery
 - **Guides**: step list, hints and tier tips for every robbery on the tablet, plus a general "how to" page; guides are saved to `bxnde_robberies_guides` so a website or Discord bot can show them
 - **Task panel** during the robbery: steps, current hint, alarm timer, GPS blip and waypoint (no markers, no 3D texts), result screen; follows the whole crew
 - **XP and levels**: finished robberies give XP to the crew (per tier, more for higher levels); a robbery needs a level, the ones above the player's level are locked on the tablet. Levels, XP and per robbery overrides are set in the panel
-- **Police alerts with the tier**: the alert of the robbery creator says Rush / Standard / No shooting, the blip colour and priority follow the tier
+- **Police alerts with the tier**: the alert of the robbery creator (through your own dispatch) says Rush / Standard / No shooting
 - Per robbery settings: hide, description, image, minimum police, extra tools (optionally used up), required level, XP reward
 - Per action permissions (settings, tablet, bypass), request security layer, 15 languages, shared look with every bxnde script
 
@@ -81,7 +81,7 @@ Every action has its own rule (ACE, framework groups, jobs): `config` (settings 
 | Task panel: clear | Closes the panel (result: success / fail / none) |
 | Clear hands | Removes props and weapons from the hands |
 
-**Police alerts with the tier**: copy `extras/qs-robberies-creator/client/custom/dispatch/bxnde.lua` into the creator and set `Config.Dispatch = 'bxnde'` in its `config/main.lua`. Alerts then go through bxnde-bridge (any dispatch the bridge supports) with the tier in the title and message.
+**Police alerts with the tier**: paste `extras/qs-robberies-creator/client/custom/dispatch/tier-snippet.lua` into the `SendPoliceAlert` function of the creator's dispatch file you use (for example `qs-police-creator.lua`). The alert still goes through your dispatch resource, with the tier in its code and message.
 
 ## Customisation
 
