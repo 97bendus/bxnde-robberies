@@ -4,7 +4,7 @@
 
 **Robbery tablet, live task panel and guides — three tiers per place, item checks and Discord-ready guides.**
 
-![version](https://img.shields.io/badge/version-2.0.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -29,7 +29,9 @@ Robbery tablet, task panel and guides for robberies made in a node based robbery
 - **Three tiers** per place: *Rush* (fast, few tools, smaller pay), *Standard*, *No shooting* (most tools, best pay). *No shooting* can require every tool of the *Standard* robbery too
 - **Guides**: step list, hints and tier tips for every robbery on the tablet, plus a general "how to" page; guides are saved to `bxnde_robberies_guides` so a website or Discord bot can show them
 - **Task panel** during the robbery: steps, current hint, alarm timer, GPS blip and waypoint (no markers, no 3D texts), result screen; follows the whole crew
-- Per robbery settings: hide, description, image, minimum police, extra tools (optionally used up)
+- **XP and levels**: finished robberies give XP to the crew (per tier, more for higher levels); a robbery needs a level, the ones above the player's level are locked on the tablet. Levels, XP and per robbery overrides are set in the panel
+- **Police alerts with the tier**: the alert of the robbery creator says Rush / Standard / No shooting, the blip colour and priority follow the tier
+- Per robbery settings: hide, description, image, minimum police, extra tools (optionally used up), required level, XP reward
 - Per action permissions (settings, tablet, bypass), request security layer, 15 languages, shared look with every bxnde script
 
 ## Requirements
@@ -49,7 +51,7 @@ Robbery tablet, task panel and guides for robberies made in a node based robbery
    ```
 4. Add a usable item for the tablet (default `robbery_tablet`) to your inventory.
 5. In the robbery creator, start each robbery with the **Tablet start** trigger and describe it with the **Task panel: steps** node.
-6. In game: `/robberiesconfig`.
+6. In game: `/robberies_config`.
 
 No SQL import is needed, the `bxnde_robberies_*` tables are created automatically.
 
@@ -60,7 +62,7 @@ No SQL import is needed, the `bxnde_robberies_*` tables are created automaticall
 | `/rablas` | Robbery tablet (name configurable, empty = item only) |
 | `/rablashud` | Task panel on / off |
 | `/rablasgps` | Waypoint to the current target |
-| `/robberiesconfig` | Settings panel |
+| `/robberies_config` | Settings panel |
 | `bxnde-robberies:resetperms` | Server console: resets the permissions |
 
 ## Permissions
@@ -78,6 +80,8 @@ Every action has its own rule (ACE, framework groups, jobs): `config` (settings 
 | Task panel: police alarm | Alarm box with timer |
 | Task panel: clear | Closes the panel (result: success / fail / none) |
 | Clear hands | Removes props and weapons from the hands |
+
+**Police alerts with the tier**: copy `extras/qs-robberies-creator/client/custom/dispatch/bxnde.lua` into the creator and set `Config.Dispatch = 'bxnde'` in its `config/main.lua`. Alerts then go through bxnde-bridge (any dispatch the bridge supports) with the tier in the title and message.
 
 ## Customisation
 
@@ -103,6 +107,10 @@ exports['bxnde-robberies']:GetRobberiesFor(source)  -- the tablet data of a play
 exports['bxnde-robberies']:StartRobbery(source, id) -- { ok, error?, vars? } with every check
 exports['bxnde-robberies']:GetCrew(source)          -- crew of the running robbery of a player
 exports['bxnde-robberies']:ExportGuides()           -- write bxnde_robberies_guides now
+exports['bxnde-robberies']:GetXp(source)            -- { enabled, xp, level, cur, next, max, done, failed }
+exports['bxnde-robberies']:GetLevel(source)         -- robbery level of a player
+exports['bxnde-robberies']:AddXp(source, amount)    -- gained, levelUp (negative takes away)
+exports['bxnde-robberies']:SetXp(source, total)     -- sets the XP total
 ```
 
 ## Client exports
@@ -110,6 +118,7 @@ exports['bxnde-robberies']:ExportGuides()           -- write bxnde_robberies_gui
 ```lua
 exports['bxnde-robberies']:IsOpen()   -- a window of this resource is open
 exports['bxnde-robberies']:Close()    -- closes it
+exports['bxnde-robberies']:GetActiveRobbery() -- { title, tier, level, dispatch } of the running robbery or nil
 ```
 
 ## Events
@@ -119,6 +128,7 @@ Server (`AddEventHandler`):
 ```lua
 AddEventHandler('bxnde-robberies:server:settingsSaved', function(settings) end)
 AddEventHandler('bxnde-robberies:server:started', function(source, id, name) end)
+AddEventHandler('bxnde-robberies:server:xpChanged', function(source, xp, gained, level) end)
 ```
 
 Client (`AddEventHandler`):
