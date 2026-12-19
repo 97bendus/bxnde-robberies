@@ -4,7 +4,7 @@
 
 **Robbery tablet, live task panel and guides — three tiers per place, item checks and Discord-ready guides.**
 
-![version](https://img.shields.io/badge/version-2.2.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -81,6 +81,10 @@ Every action has its own rule (ACE, framework groups, jobs): `config` (settings 
 | Task panel: GPS | Blip and waypoint (coordinates, or the nearest of several) |
 | Task panel: police alarm | Alarm box with timer |
 | Task panel: clear | Closes the panel (result: success / fail / none) |
+| Work effect: start | Effects while the player works: tool in the hands, animation, particles, sound, shaking camera. Kinds: `drill`, `grinder`, `cutter`, `glass`, `smash`, `plant`, `thermite`, `hack`, `card`, `electric`, `safe`, `loot` |
+| Work effect: stop | Ends them with a closing burst (success / fail / none) |
+
+Admins can try an effect anywhere with `/bxnde-robberies:work <kind> [seconds] [x y z rx ry rz]` (the last six numbers move the tool in the hand).
 | Clear hands | Removes props and weapons from the hands |
 
 **Police alerts with the tier**: paste `extras/qs-robberies-creator/client/custom/dispatch/tier-snippet.lua` into the `SendPoliceAlert` function of the creator's dispatch file you use (for example `qs-police-creator.lua`). The alert still goes through your dispatch resource, with the tier in its code and message.
